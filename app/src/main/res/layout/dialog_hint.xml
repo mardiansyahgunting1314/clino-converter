@@ -23,6 +23,7 @@
             android:layout_height="220dp"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_diagram_card"
+            android:contentDescription="@string/diagram_description"
             android:padding="10dp" />
 
         <TextView

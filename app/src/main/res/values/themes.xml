@@ -4,6 +4,9 @@
         <item name="colorPrimary">@color/green</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/green_light</item>
+        <item name="colorSecondaryContainer">@color/green_light</item>
+        <item name="colorOnSecondaryContainer">@color/green_dark</item>
+        <item name="colorSurfaceContainerHigh">@color/white</item>
         <item name="android:statusBarColor">@color/green_dark</item>
         <item name="android:windowBackground">@color/background</item>
         <item name="motionDurationShort2">0</item>

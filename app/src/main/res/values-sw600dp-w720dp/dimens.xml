@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lines the result card up with the first input outline -->
+    <dimen name="result_margin_top">8dp</dimen>
+</resources>

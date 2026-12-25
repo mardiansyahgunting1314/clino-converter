@@ -1,29 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Udiners</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="lang_option_id" translatable="false">🇮🇩 Indonesia</string>
     <string name="lang_option_en" translatable="false">🇬🇧 English</string>
-    <string name="language_switcher_label">Pilih bahasa</string>
-    <string name="profile_name">Udin</string>
-    <string name="title_tree_height">Pengukur Tinggi Pohon</string>
-    <string name="subtitle_description">Masukkan hasil pengukuran clinometer untuk mendapatkan tinggi pohon secara langsung.</string>
-    <string name="label_distance">Jarak ke pohon (meter)</string>
-    <string name="label_top_angle">Sudut ke puncak pohon (derajat)</string>
-    <string name="label_bottom_angle">Sudut ke pangkal pohon (derajat)</string>
-    <string name="hint_distance">contoh: 10</string>
-    <string name="hint_angle">contoh: 45</string>
-    <string name="btn_calculate">Hitung Tinggi Pohon</string>
-    <string name="result_title">Tinggi Pohon</string>
-    <string name="result_default">Belum dihitung</string>
-    <string name="result_value_format">%1$s meter</string>
-    <string name="error_invalid_distance">Masukkan jarak yang valid (lebih dari 0 meter)</string>
-    <string name="error_invalid_top_angle">Masukkan sudut atas yang valid</string>
-    <string name="error_invalid_bottom_angle">Masukkan sudut bawah yang valid</string>
-    <string name="hint_title">Cara kerja rumus</string>
-    <string name="hint_intro">Ketinggian diukur dengan rumus clinometer dua sudut:</string>
-    <string name="hint_formula">Tinggi = Jarak × (tan(Sudut Atas) − tan(Sudut Bawah))</string>
-    <string name="hint_steps">1. Ukur jarak horizontal dari posisi Anda ke pohon.\n2. Bidik puncak pohon dengan clinometer mengarah ke atas, catat sudut atas.\n3. Bidik pangkal pohon dengan clinometer, juga mengarah ke atas, catat sudut bawah.\n4. Hasilnya adalah tinggi pohon dalam meter.</string>
-    <string name="hint_tips_title">Tips biar hasil ukur akurat</string>
+    <string name="about_github_url" translatable="false">https://github.com/mardiansyahgunting1314</string>
+    <string name="unit_meter_short" translatable="false">m</string>
+    <string name="unit_degree" translatable="false">°</string>
+    <string name="app_name">Clino-converter</string>
+    <string name="language_switcher_label">Select language</string>
+    <string name="title_tree_height">Tree Height Meter</string>
+    <string name="subtitle_description">Enter your clinometer readings to instantly get the tree\'s height.</string>
+    <string name="label_distance">Distance to tree (meters)</string>
+    <string name="label_top_angle">Angle to treetop (degrees)</string>
+    <string name="label_bottom_angle">Angle to tree base (degrees)</string>
+    <string name="hint_distance">e.g. 10</string>
+    <string name="hint_angle">e.g. 45</string>
+    <string name="btn_calculate">Calculate Tree Height</string>
+    <string name="result_title">Tree Height</string>
+    <string name="result_default">Enter the distance and both angles, then tap Calculate Tree Height.</string>
+    <string name="result_value_format">%1$s meters</string>
+    <string name="error_invalid_distance">Enter a distance above 0 and up to 1000 meters</string>
+    <string name="error_invalid_top_angle">Enter an angle from 0 to 89 degrees</string>
+    <string name="error_invalid_bottom_angle">Enter an angle from 0 to 89 degrees</string>
+    <string name="hint_title">How the formula works</string>
+    <string name="hint_intro">The formula depends on where the tree base is relative to your eyes:</string>
+    <string name="hint_formula">Base below eye level:\nHeight = Distance × (tan(Top) + tan(Base))\n\nBase above eye level:\nHeight = Distance × (tan(Top) − tan(Base))</string>
+    <string name="hint_steps">1. Measure the horizontal distance from your position to the tree.\n2. Aim the clinometer at the treetop and record the angle.\n3. Aim at the tree base and record the angle. If you aimed down, choose \"Below eye\"; if you aimed up, choose \"Above eye\".\n4. Enter every angle as a positive number. The result is the tree\'s height in meters.</string>
+    <string name="hint_tips_title">Tips for accurate measurements</string>
 
     <string-array name="hint_tip_icons">
         <item>📏</item>
@@ -35,28 +37,42 @@
     </string-array>
 
     <string-array name="hint_tip_titles">
-        <item>Ukur Jarak Datar</item>
-        <item>Pangkal di Bawah Mata</item>
-        <item>Hindari Jarak Miring</item>
-        <item>Pohon Miring? Geser ke Samping</item>
-        <item>Jarak Ideal 1:1</item>
-        <item>Khusus Pohon Tinggi</item>
+        <item>Measure Level Distance</item>
+        <item>Check the Base Position</item>
+        <item>Avoid Slope Distance</item>
+        <item>Leaning Tree? Stand to the Side</item>
+        <item>Ideal 1:1 Distance</item>
+        <item>Tall Trees Only</item>
     </string-array>
 
     <string-array name="hint_tip_descriptions">
-        <item>Rumus ini butuh jarak lurus/horizontal ke pohon, bukan jarak miring yang ikut naik-turun permukaan tanah.</item>
-        <item>Rumus ini cocok kalau pangkal pohon posisinya lebih rendah dari garis mata kamu (kedua sudut dibidik ke atas).</item>
-        <item>Kalau jarak diukur mengikuti kemiringan tanah (slope distance), tinggi pohon yang dihitung bisa jadi lebih besar dari aslinya.</item>
-        <item>Berdirilah dari sisi samping pohon, bukan dari arah depan atau belakang kemiringannya, biar hasil ukurnya lebih akurat.</item>
-        <item>Idealnya, jarak berdiri kamu kira-kira sama dengan tinggi pohon. Misal pohon ±15-20m, jarak berdiri juga 15-20m.</item>
-        <item>Rumus ini untuk pohon minimal 2 meter. Kalau lebih kecil dari itu, cukup diukur langsung tanpa clinometer.</item>
+        <item>This formula needs a straight, horizontal distance to the tree — not a slanted distance that follows the ground\'s slope.</item>
+        <item>On flat ground, the tree base is usually below your eyes. If the tree is uphill and you aim up at its base, choose \"Above eye\".</item>
+        <item>If the distance follows the ground\'s slope (slope distance), the calculated tree height may come out taller than it actually is.</item>
+        <item>Stand to the side of the tree, not in front of or behind its lean, for a more accurate reading.</item>
+        <item>Ideally, stand at a distance roughly equal to the tree\'s height. For a ~15-20m tree, stand 15-20m away too.</item>
+        <item>This formula is for trees at least 2 meters tall. For anything shorter, just measure it directly without a clinometer.</item>
     </string-array>
-    <string name="dialog_close">Tutup</string>
-    <string name="footer_copyright">© 2026 Dibuat oleh Udiners</string>
+    <string name="dialog_close">Close</string>
+    <string name="footer_copyright">© 2026 Clino-converter · About</string>
 
-    <string name="appreciation_name">Edi Yoga</string>
-    <string name="appreciation_nickname">🌾 a.k.a "Udin"</string>
-    <string name="appreciation_body">Sejujurnya, "Udiners" ini lahir karena saya gabut 😅 — tapi sekalian mau bilang makasih ke Bang Yoga atas dedikasinya di TREEO Indonesia! 🌳</string>
-    <string name="appreciation_linkedin">🔗 Lihat Profil LinkedIn</string>
-    <string name="appreciation_linkedin_url" translatable="false">https://www.linkedin.com/in/edi-yoga/</string>
+    <string name="intro_title">Welcome to Clino-converter</string>
+    <string name="intro_body">Calculate tree height from a distance and two clinometer angles.\n\n• Offline: works without internet\n• No login or account needed\n• Open source: the code is public on GitHub</string>
+    <string name="intro_start">Start</string>
+    <string name="about_title">About Clino-converter</string>
+    <string name="about_body">Version %1$s\n\nAn offline app for calculating tree height.\nOpen source, MIT license.\n\nMade by Mardiansyah Gunting</string>
+    <string name="about_github">Open GitHub</string>
+    <string name="error_no_browser">No browser available to open the link</string>
+    <string name="error_angle_order">The treetop angle must be larger than the base angle</string>
+    <string name="diagram_description">Diagram: from where you stand, one sight line to the treetop and one to its base.</string>
+    <string name="diagram_distance">Distance</string>
+    <string name="diagram_top">θ top</string>
+    <string name="diagram_base">θ base</string>
+    <string name="diagram_you">You</string>
+    <string name="diagram_height_1">Tree</string>
+    <string name="diagram_height_2">height</string>
+    <string name="label_base_position">Tree base position</string>
+    <string name="base_below_eye">Below eye</string>
+    <string name="base_above_eye">Above eye</string>
+    <string name="error_zero_height">The height comes out as 0 meters. Check both angles</string>
 </resources>

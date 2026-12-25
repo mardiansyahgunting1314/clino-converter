@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "UdinConverter"
+rootProject.name = "ClinoConverter"
 include(":app")
