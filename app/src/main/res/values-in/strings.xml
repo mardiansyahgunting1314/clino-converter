@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clino-converter</string>
+    <string name="language_switcher_label">Pilih bahasa</string>
+    <string name="title_tree_height">Pengukur Tinggi Pohon</string>
+    <string name="subtitle_description">Masukkan hasil pengukuran clinometer untuk mendapatkan tinggi pohon secara langsung.</string>
+    <string name="label_distance">Jarak ke pohon (meter)</string>
+    <string name="label_top_angle">Sudut ke puncak pohon (derajat)</string>
+    <string name="label_bottom_angle">Sudut ke pangkal pohon (derajat)</string>
+    <string name="hint_distance">contoh: 10</string>
+    <string name="hint_angle">contoh: 45</string>
+    <string name="btn_calculate">Hitung Tinggi Pohon</string>
+    <string name="result_title">Tinggi Pohon</string>
+    <string name="result_default">Isi jarak dan dua sudut, lalu ketuk Hitung Tinggi Pohon.</string>
+    <string name="result_value_format">%1$s meter</string>
+    <string name="error_invalid_distance">Isi jarak lebih dari 0 sampai 1000 meter</string>
+    <string name="error_invalid_top_angle">Isi sudut 0 sampai 89 derajat</string>
+    <string name="error_invalid_bottom_angle">Isi sudut 0 sampai 89 derajat</string>
+    <string name="hint_title">Cara kerja rumus</string>
+    <string name="hint_intro">Rumusnya tergantung posisi pangkal pohon terhadap mata Anda:</string>
+    <string name="hint_formula">Pangkal di bawah mata:\nTinggi = Jarak × (tan(Puncak) + tan(Pangkal))\n\nPangkal di atas mata:\nTinggi = Jarak × (tan(Puncak) − tan(Pangkal))</string>
+    <string name="hint_steps">1. Ukur jarak horizontal dari posisi Anda ke pohon.\n2. Bidik puncak pohon dengan clinometer, catat sudutnya.\n3. Bidik pangkal pohon, catat sudutnya. Kalau bidikannya ke bawah, pilih \"Di bawah mata\"; kalau ke atas, pilih \"Di atas mata\".\n4. Isi semua sudut sebagai angka positif. Hasilnya adalah tinggi pohon dalam meter.</string>
+    <string name="hint_tips_title">Tips biar hasil ukur akurat</string>
+
+    <string-array name="hint_tip_icons">
+        <item>📏</item>
+        <item>📐</item>
+        <item>⚠️</item>
+        <item>🌳</item>
+        <item>📍</item>
+        <item>🌱</item>
+    </string-array>
+
+    <string-array name="hint_tip_titles">
+        <item>Ukur Jarak Datar</item>
+        <item>Cek Posisi Pangkal</item>
+        <item>Hindari Jarak Miring</item>
+        <item>Pohon Miring? Geser ke Samping</item>
+        <item>Jarak Ideal 1:1</item>
+        <item>Khusus Pohon Tinggi</item>
+    </string-array>
+
+    <string-array name="hint_tip_descriptions">
+        <item>Rumus ini butuh jarak lurus/horizontal ke pohon, bukan jarak miring yang ikut naik-turun permukaan tanah.</item>
+        <item>Di tanah datar, pangkal pohon biasanya di bawah mata. Kalau pohonnya di lereng atas dan pangkalnya dibidik ke atas, pilih \"Di atas mata\".</item>
+        <item>Kalau jarak diukur mengikuti kemiringan tanah (slope distance), tinggi pohon yang dihitung bisa jadi lebih besar dari aslinya.</item>
+        <item>Berdirilah dari sisi samping pohon, bukan dari arah depan atau belakang kemiringannya, biar hasil ukurnya lebih akurat.</item>
+        <item>Idealnya, jarak berdiri kamu kira-kira sama dengan tinggi pohon. Misal pohon ±15-20m, jarak berdiri juga 15-20m.</item>
+        <item>Rumus ini untuk pohon minimal 2 meter. Kalau lebih kecil dari itu, cukup diukur langsung tanpa clinometer.</item>
+    </string-array>
+    <string name="dialog_close">Tutup</string>
+    <string name="footer_copyright">© 2026 Clino-converter · Tentang aplikasi</string>
+
+    <string name="intro_title">Selamat datang di Clino-converter</string>
+    <string name="intro_body">Hitung tinggi pohon dari jarak dan dua sudut clinometer.\n\n• Offline: bekerja tanpa internet\n• Tanpa login atau daftar akun\n• Open source: kodenya terbuka di GitHub</string>
+    <string name="intro_start">Mulai</string>
+    <string name="about_title">Tentang Clino-converter</string>
+    <string name="about_body">Versi %1$s\n\nAplikasi offline untuk menghitung tinggi pohon.\nOpen source, lisensi MIT.\n\nDibuat oleh Mardiansyah Gunting</string>
+    <string name="about_github">Buka GitHub</string>
+    <string name="error_no_browser">Tidak ada browser untuk membuka tautan</string>
+    <string name="error_angle_order">Sudut puncak harus lebih besar dari sudut pangkal</string>
+    <string name="diagram_description">Diagram: dari posisi Anda, satu garis bidik ke puncak pohon dan satu ke pangkalnya.</string>
+    <string name="diagram_distance">Jarak</string>
+    <string name="diagram_top">θ puncak</string>
+    <string name="diagram_base">θ pangkal</string>
+    <string name="diagram_you">Anda</string>
+    <string name="diagram_height_1">Tinggi</string>
+    <string name="diagram_height_2">Pohon</string>
+    <string name="label_base_position">Posisi pangkal pohon</string>
+    <string name="base_below_eye">Di bawah mata</string>
+    <string name="base_above_eye">Di atas mata</string>
+    <string name="error_zero_height">Tinggi pohon jadi 0 meter. Periksa kedua sudutnya</string>
+</resources>

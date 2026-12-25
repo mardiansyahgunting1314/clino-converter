@@ -20,7 +20,7 @@ class TreeHeightDiagramView @JvmOverloads constructor(
 
     private val colorGreenDark = Color.parseColor("#1B5E20")
     private val colorGreen = Color.parseColor("#2E7D32")
-    private val colorAmber = Color.parseColor("#F57F17")
+    private val colorAmber = Color.parseColor("#B45309")
     private val colorGray = Color.parseColor("#757575")
     private val colorTrunk = Color.parseColor("#795548")
 
@@ -88,56 +88,44 @@ class TreeHeightDiagramView @JvmOverloads constructor(
         // Reserve safe margins so the canopy circle, angle labels, observer
         // label and height-bracket text never get clipped by the view bounds.
         val observerX = left + dp(8f)
-        val observerY = bottom - dp(24f)
         val treeX = right - dp(70f)
         val topY = top + dp(40f)
-        val baseY = observerY - (observerY - topY) * 0.3f
+        val baseY = bottom - dp(8f)
+        val eyeY = baseY - (baseY - topY) * 0.35f
+        val span = treeX - observerX
 
-        // horizontal distance line (dashed)
-        canvas.drawLine(observerX, observerY, treeX, observerY, dashPaint)
-        canvas.drawText("Jarak", (observerX + treeX) / 2 - dp(14f), observerY + dp(16f), labelGray)
+        // horizontal distance line at eye level (dashed)
+        canvas.drawLine(observerX, eyeY, treeX, eyeY, dashPaint)
+        canvas.drawText(
+            resources.getString(R.string.diagram_distance),
+            observerX + span * 0.62f, eyeY - dp(5f), labelGray
+        )
 
         // sighting lines from observer to top and base of tree
-        canvas.drawLine(observerX, observerY, treeX, topY, sightPuncakPaint)
-        canvas.drawLine(observerX, observerY, treeX, baseY, sightPangkalPaint)
+        canvas.drawLine(observerX, eyeY, treeX, topY, sightPuncakPaint)
+        canvas.drawLine(observerX, eyeY, treeX, baseY, sightPangkalPaint)
 
-        // angle arcs at observer position
-        val anglePuncak = Math.toDegrees(
-            atan2((observerY - topY).toDouble(), (treeX - observerX).toDouble())
-        ).toFloat()
-        val anglePangkal = Math.toDegrees(
-            atan2((observerY - baseY).toDouble(), (treeX - observerX).toDouble())
-        ).toFloat()
+        // angle arcs: up to the top, down to the base
+        val anglePuncak = Math.toDegrees(atan2((eyeY - topY).toDouble(), span.toDouble())).toFloat()
+        val anglePangkal = Math.toDegrees(atan2((baseY - eyeY).toDouble(), span.toDouble())).toFloat()
+        val radius = dp(44f)
+        val arcBounds = RectF(observerX - radius, eyeY - radius, observerX + radius, eyeY + radius)
+        canvas.drawArc(arcBounds, -anglePuncak, anglePuncak, false, sightPuncakPaint)
+        canvas.drawArc(arcBounds, 0f, anglePangkal, false, sightPangkalPaint)
 
-        val radiusOuter = dp(44f)
-        val radiusInner = dp(28f)
-        val rectOuter = RectF(
-            observerX - radiusOuter, observerY - radiusOuter,
-            observerX + radiusOuter, observerY + radiusOuter
-        )
-        val rectInner = RectF(
-            observerX - radiusInner, observerY - radiusInner,
-            observerX + radiusInner, observerY + radiusInner
-        )
-        canvas.drawArc(rectOuter, -anglePuncak, anglePuncak, false, sightPuncakPaint)
-        canvas.drawArc(rectInner, -anglePangkal, anglePangkal, false, sightPangkalPaint)
-
-        canvas.drawText(
-            "θ puncak",
-            observerX + radiusOuter * 0.5f,
-            observerY - radiusOuter * 0.55f,
-            labelPuncak
-        )
-        canvas.drawText(
-            "θ pangkal",
-            observerX + radiusInner * 0.55f,
-            observerY - radiusInner * 0.05f,
-            labelPangkal
-        )
+        // each label clears its sight line at the label's far end
+        val textTop = resources.getString(R.string.diagram_top)
+        val topX = observerX + dp(14f)
+        val topEnd = topX + labelPuncak.measureText(textTop) - observerX
+        canvas.drawText(textTop, topX, eyeY - topEnd * (eyeY - topY) / span - dp(4f), labelPuncak)
+        val textBase = resources.getString(R.string.diagram_base)
+        val baseX = observerX + dp(46f)
+        val baseEnd = baseX + labelPangkal.measureText(textBase) - observerX
+        canvas.drawText(textBase, baseX, eyeY + baseEnd * (baseY - eyeY) / span + dp(14f), labelPangkal)
 
         // observer point + label
-        canvas.drawCircle(observerX, observerY, dp(4f), observerPaint)
-        canvas.drawText("Anda", observerX - dp(6f), observerY + dp(30f), labelObserver)
+        canvas.drawCircle(observerX, eyeY, dp(4f), observerPaint)
+        canvas.drawText(resources.getString(R.string.diagram_you), observerX - dp(6f), eyeY + dp(20f), labelObserver)
 
         // tree trunk + canopy
         val trunkWidth = dp(6f)
@@ -149,7 +137,7 @@ class TreeHeightDiagramView @JvmOverloads constructor(
         canvas.drawLine(bracketX, topY, bracketX, baseY, bracketPaint)
         canvas.drawLine(bracketX - dp(5f), topY, bracketX + dp(5f), topY, bracketPaint)
         canvas.drawLine(bracketX - dp(5f), baseY, bracketX + dp(5f), baseY, bracketPaint)
-        canvas.drawText("Tinggi", bracketX + dp(8f), (topY + baseY) / 2 - dp(2f), labelHeight)
-        canvas.drawText("Pohon", bracketX + dp(8f), (topY + baseY) / 2 + dp(14f), labelHeight)
+        canvas.drawText(resources.getString(R.string.diagram_height_1), bracketX + dp(8f), (topY + baseY) / 2 - dp(2f), labelHeight)
+        canvas.drawText(resources.getString(R.string.diagram_height_2), bracketX + dp(8f), (topY + baseY) / 2 + dp(14f), labelHeight)
     }
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tree sighted from one point at its top and base; artwork stays in the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Trunk -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65.5,62h5v16h-5z" />
+    <!-- Canopy -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,28L77,43H73L80,54H75.5L82,66H54L60.5,54H56L63,43H59Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round" />
+    <!-- Angle between the two sight lines -->
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="#FFCA28"
+        android:pathData="M29,58L41.7,48.2A16,16 0 0,1 43.2,65.3Z" />
+    <!-- Sight lines -->
+    <path
+        android:pathData="M68,28L29,58L68,78"
+        android:strokeWidth="3"
+        android:strokeColor="#FFCA28"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Observer -->
+    <path
+        android:fillColor="#FFCA28"
+        android:pathData="M24,58a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" />
+</vector>
