@@ -4,6 +4,7 @@ Clino-converter is a lightweight Android app for measuring tree height using the
 
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Formula](#formula)
 - [Installation](#installation)
@@ -11,6 +12,12 @@ Clino-converter is a lightweight Android app for measuring tree height using the
 - [Building from Source](#building-from-source)
 - [Localization](#localization)
 - [License](#license)
+
+## Screenshots
+
+| Phone | Tablet |
+|---|---|
+| <img src="docs/screenshots/phone.png" alt="Phone screen with inputs above the calculated tree height" width="240"> | <img src="docs/screenshots/tablet.png" alt="Tablet screen with inputs on the left and the calculated tree height on the right" width="560"> |
 
 ## Features
 

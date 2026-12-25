@@ -88,8 +88,8 @@ class TreeHeightDiagramView @JvmOverloads constructor(
         // Reserve safe margins so the canopy circle, angle labels, observer
         // label and height-bracket text never get clipped by the view bounds.
         val observerX = left + dp(8f)
-        val treeX = right - dp(70f)
-        val topY = top + dp(40f)
+        val treeX = right - dp(80f)
+        val topY = top + dp(16f)
         val baseY = bottom - dp(8f)
         val eyeY = baseY - (baseY - topY) * 0.35f
         val span = treeX - observerX
@@ -130,10 +130,10 @@ class TreeHeightDiagramView @JvmOverloads constructor(
         // tree trunk + canopy
         val trunkWidth = dp(6f)
         canvas.drawRect(treeX - trunkWidth / 2, baseY, treeX + trunkWidth / 2, topY, trunkPaint)
-        canvas.drawCircle(treeX, topY - dp(12f), dp(20f), canopyPaint)
+        canvas.drawCircle(treeX, topY + dp(20f), dp(20f), canopyPaint)
 
         // height bracket for total tree height
-        val bracketX = treeX + dp(20f)
+        val bracketX = treeX + dp(28f)
         canvas.drawLine(bracketX, topY, bracketX, baseY, bracketPaint)
         canvas.drawLine(bracketX - dp(5f), topY, bracketX + dp(5f), topY, bracketPaint)
         canvas.drawLine(bracketX - dp(5f), baseY, bracketX + dp(5f), baseY, bracketPaint)
